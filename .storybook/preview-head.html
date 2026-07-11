@@ -1,0 +1,20 @@
+<!--
+  The app loads Inter via next/font/google (app/layout.tsx), which
+  self-hosts the font through Next's own compiler and exposes it as the
+  `--font-inter` CSS variable. That compiler step doesn't run inside
+  Storybook's Vite build, so as a fallback we load the same typeface from
+  Google Fonts here and point `--font-inter` (consumed by
+  `fontFamily.sans` in tailwind.config.ts) at it, so `font-sans` renders
+  Inter in story previews just like it does in the real app.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --font-inter: "Inter", sans-serif;
+  }
+</style>
